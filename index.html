@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome to pixel-game</title>
+
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <!-- BACKGROUND -->
+  <img id="bg" src="bg.png" alt="background">
+
+  <!-- HEADER -->
+  <header class="header">
+    <h1>PIXEL-GAME</h1>
+    <p>We just have one character, sorry for that 😅</p>
+  </header>
+
+  <!-- SCENE -->
+  <div class="scene-center">
+
+    <!-- CHARACTER -->
+    <main class="character">
+      <div class="character-image">
+        <img src="char-girl1.png" alt="Character Image">
+      </div>
+
+      <!-- START CARD -->
+      <div class="card start-card" id="startCard">
+        <h2 id="playerName">Thalia</h2>
+        <p>Senior-year software engineering student.</p>
+        <button id="start-button">Start Game</button>
+      </div>
+    </main>
+
+    <!-- SHOP -->
+    <div class="shop hidden" id="marketShop">
+      <div class="shop-header">
+        <img src="shop.png" alt="shop" class="shop-image">
+        <h2 id="shopTitle">Market</h2>
+        <span class="money">💰 <span id="money">300</span></span>
+      </div>
+
+      <div class="items-grid" id="marketGrid"></div>
+      <button class="go-shop-btn">Go to your shop</button>
+
+    </div>
+    <!-- THALIA'S SHOP -->
+     <div class="shop hidden" id="thaliaShop">
+        <div class="shop-header">
+        <img src="shop.png" class="shop-image">
+        <h2>Thalia’s Shop</h2>
+     </div>
+     <div class="items-grid" id="thaliaGrid"></div>
+     <button class="go-market-btn">Go back to market</button>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="credit">
+    <a href="https://github.com/Talyaakuvvet" target="_blank" rel="noopener">
+      created by @thaliaThaGrace
+    </a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+

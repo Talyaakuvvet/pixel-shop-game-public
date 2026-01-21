@@ -1,0 +1,300 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Pixelify Sans", Arial, sans-serif;
+  background: #fac4ed;
+  overflow-x: hidden;
+}
+
+/* --------------------
+   HEADER
+-------------------- */
+.header {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  transition: all 0.5s ease;
+}
+
+/* --------------------
+   SCENE
+-------------------- */
+.scene-center {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+}
+
+/* --------------------
+   CHARACTER
+-------------------- */
+.character {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  transition: all 0.5s ease;
+}
+
+.character-image img {
+  width: 200px;
+  image-rendering: pixelated;
+  animation: float 2.5s ease-in-out infinite;
+}
+
+/* --------------------
+   CARD (START)
+-------------------- */
+.card {
+  background: #fff;
+  border: 2px solid #000;
+  border-radius: 12px;
+  padding: 20px;
+  width: 260px;
+  text-align: center;
+  animation: float 2.5s ease-in-out infinite;
+}
+
+/* --------------------
+   BUTTON
+-------------------- */
+button {
+  margin-top: 16px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  background: #222;
+  color: #fff;
+  font-family: inherit;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+button:hover:not(:disabled) {
+  opacity: 0.85;
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+/* --------------------
+   BACKGROUND
+-------------------- */
+#bg {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100vw;
+  image-rendering: pixelated;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+body.game-started #bg {
+  opacity: 1;
+}
+
+/* --------------------
+   GAME START EFFECTS
+-------------------- */
+body.game-started .header {
+  transform: translateX(-50%) scale(0.95);
+}
+
+body.game-started .header p {
+  opacity: 0;
+}
+
+body.game-started .character {
+  transform: scale(0.95);
+}
+
+/* --------------------
+   SHOP
+-------------------- */
+.shop {
+  display: none;
+  background: #fff;
+  border: 3px solid #000;
+  border-radius: 16px;
+  padding: 16px;
+  width: 460px;
+}
+
+body.game-started .shop {
+  display: block;
+}
+
+.shop-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.shop img{
+  width: 48px;
+  height: 48px;
+}
+
+/* --------------------
+   ITEMS GRID
+-------------------- */
+.items-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.item {
+  border: 2px solid #000;
+  border-radius: 12px;
+  padding: 8px;
+  text-align: center;
+  font-size: 12px;
+}
+
+.item img {
+  width: 80px;
+  height: 50px;
+}
+
+.item button {
+  margin-top: 6px;
+  font-size: 11px;
+}
+/* --------------------
+   GO SHOP BUTTON
+-------------------- */
+.go-shop-btn {
+  margin-top: 18px;
+  width: 100%;
+  padding: 14px 0;
+  border-radius: 14px;
+  background: #222;
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.go-shop-btn:hover {
+  opacity: 0.85;
+}
+
+.go-shop-btn:active {
+  transform: scale(0.97);
+}
+
+/* --------------------
+   UTIL
+-------------------- */
+.hidden {
+  display: none !important;
+}
+
+/* --------------------
+   CREDIT
+-------------------- */
+.credit {
+  position: fixed;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 20px;
+}
+
+.credit a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.credit a:hover {
+  opacity: 0.8;
+}
+/* --------------------
+   GO MARKET BUTTON
+-------------------- */
+.go-market-btn {
+  margin-top: 18px;
+  width: 100%;
+  padding: 14px 0;
+  border-radius: 14px;
+  background: #222;
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.go-market-btn:hover {
+  opacity: 0.85;
+}
+
+.go-market-btn:active {
+  transform: scale(0.97);
+}
+/* --------------------
+   GO TO YOUR SHOP
+-------------------- */
+.sell-panel {
+  margin-top: 6px;
+  display: flex;
+  gap: 6px;
+}
+
+.sell-panel input {
+  width: 70px;
+  padding: 4px;
+  font-family: inherit;
+  border: 2px solid #000;
+  border-radius: 6px;
+}
+
+.sell-panel button {
+  padding: 4px 8px;
+  font-size: 11px;
+}
+
+.sell-btn {
+  margin-top: 6px;
+  font-size: 11px;
+}
+
+.hidden {
+  display: none;
+}
+
+
+/* --------------------
+   ANIMATION
+-------------------- */
+@keyframes float {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
