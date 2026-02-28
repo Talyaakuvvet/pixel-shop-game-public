@@ -298,3 +298,34 @@ body.game-started .shop {
   }
 }
 
+
+.category-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.cat-btn {
+  margin-top: 0;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #e8f3ff;
+  color: #1f4d7a;
+  border: 2px solid #6a9ac7;
+}
+
+.cat-btn.active {
+  background: #1f4d7a;
+  color: #fff;
+}
+
+.cat-btn.reset {
+  margin-left: auto;
+  background: #ffd8d8;
+  border-color: #d86a6a;
+  color: #7a1f1f;
+}
+
+.item-name { font-weight: 700; }
+.item-cat { font-size: 11px; color: #446; }
