@@ -6,7 +6,7 @@
 
 body {
   font-family: "Pixelify Sans", Arial, sans-serif;
-  background: #fac4ed;
+  background: #dff3ff;
   overflow-x: hidden;
 }
 
@@ -71,8 +71,8 @@ button {
   border: none;
   border-radius: 10px;
   cursor: pointer;
-  background: #222;
-  color: #fff;
+  background: #1f4d7a;
+  color: #f4fbff;
   font-family: inherit;
 }
 
@@ -129,8 +129,8 @@ body.game-started .character {
 -------------------- */
 .shop {
   display: none;
-  background: #fff;
-  border: 3px solid #000;
+  background: #ffffff;
+  border: 3px solid #1f4d7a;
   border-radius: 16px;
   padding: 16px;
   width: 460px;
@@ -162,7 +162,7 @@ body.game-started .shop {
 }
 
 .item {
-  border: 2px solid #000;
+  border: 2px solid #2e5f8f;
   border-radius: 12px;
   padding: 8px;
   text-align: center;
@@ -186,8 +186,8 @@ body.game-started .shop {
   width: 100%;
   padding: 14px 0;
   border-radius: 14px;
-  background: #222;
-  color: #fff;
+  background: #1f4d7a;
+  color: #f4fbff;
   font-family: inherit;
   font-size: 14px;
   cursor: pointer;
@@ -221,7 +221,7 @@ body.game-started .shop {
 }
 
 .credit a {
-  color: #fff;
+  color: #f4fbff;
   text-decoration: none;
 }
 
@@ -236,8 +236,8 @@ body.game-started .shop {
   width: 100%;
   padding: 14px 0;
   border-radius: 14px;
-  background: #222;
-  color: #fff;
+  background: #1f4d7a;
+  color: #f4fbff;
   font-family: inherit;
   font-size: 14px;
   cursor: pointer;

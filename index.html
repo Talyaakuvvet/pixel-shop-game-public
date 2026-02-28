@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Welcome to pixel-game</title>
+  <title>DIDI Pet Shop（像素版）</title>
 
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="stylesheet" href="style.css">
@@ -11,65 +11,53 @@
 </head>
 
 <body>
-  <!-- BACKGROUND -->
   <img id="bg" src="bg.png" alt="background">
 
-  <!-- HEADER -->
   <header class="header">
-    <h1>PIXEL-GAME</h1>
-    <p>We just have one character, sorry for that 😅</p>
+    <h1>DIDI PET SHOP</h1>
+    <p>像素寵物用品店試作版</p>
   </header>
 
-  <!-- SCENE -->
   <div class="scene-center">
-
-    <!-- CHARACTER -->
     <main class="character">
       <div class="character-image">
         <img src="char-girl1.png" alt="Character Image">
       </div>
 
-      <!-- START CARD -->
       <div class="card start-card" id="startCard">
-        <h2 id="playerName">Thalia</h2>
-        <p>Senior-year software engineering student.</p>
-        <button id="start-button">Start Game</button>
+        <h2 id="playerName">DIDI 店長</h2>
+        <p>歡迎來到像素寵物用品店！</p>
+        <button id="start-button">開始營業</button>
       </div>
     </main>
 
-    <!-- SHOP -->
     <div class="shop hidden" id="marketShop">
       <div class="shop-header">
         <img src="shop.png" alt="shop" class="shop-image">
-        <h2 id="shopTitle">Market</h2>
-        <span class="money">💰 <span id="money">300</span></span>
+        <h2 id="shopTitle">批發市場</h2>
+        <span class="money">💰 <span id="money">500</span></span>
       </div>
 
       <div class="items-grid" id="marketGrid"></div>
-      <button class="go-shop-btn">Go to your shop</button>
-
-    </div>
-    <!-- THALIA'S SHOP -->
-     <div class="shop hidden" id="thaliaShop">
-        <div class="shop-header">
-        <img src="shop.png" class="shop-image">
-        <h2>Thalia’s Shop</h2>
-     </div>
-     <div class="items-grid" id="thaliaGrid"></div>
-     <button class="go-market-btn">Go back to market</button>
+      <button class="go-shop-btn">前往我的店面</button>
     </div>
 
+    <div class="shop hidden" id="thaliaShop">
+      <div class="shop-header">
+        <img src="shop.png" class="shop-image" alt="shop">
+        <h2>DIDI 店面</h2>
+      </div>
+      <div class="items-grid" id="thaliaGrid"></div>
+      <button class="go-market-btn">回批發市場</button>
+    </div>
   </div>
 
-  <!-- FOOTER -->
   <footer class="credit">
-    <a href="https://github.com/Talyaakuvvet" target="_blank" rel="noopener">
-      created by @thaliaThaGrace
+    <a href="https://github.com/rayefu/pixel-shop-game-public" target="_blank" rel="noopener">
+      DIDI fork · pixel-shop-game-public
     </a>
   </footer>
 
   <script src="script.js"></script>
 </body>
 </html>
-
-

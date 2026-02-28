@@ -1,128 +1,99 @@
-// --------------------
-// ELEMENTLER
-// --------------------
-const startBtn = document.getElementById("start-button");
-const startCard = document.getElementById("startCard");
-const marketShop = document.getElementById("marketShop");
-const shopTitle = document.getElementById("shopTitle");
-const itemsGrid = document.getElementById("itemsGrid");
-const moneyEl = document.getElementById("money");
-const sellCard = document.getElementById("thaliaShop")
+const startBtn = document.getElementById('start-button');
+const startCard = document.getElementById('startCard');
+const marketShop = document.getElementById('marketShop');
+const thaliaShop = document.getElementById('thaliaShop');
+const marketGrid = document.getElementById('marketGrid');
+const thaliaGrid = document.getElementById('thaliaGrid');
+const moneyEl = document.getElementById('money');
 
-// --------------------
-// GAME STATE
-// --------------------
-let money = 300;
+let money = 500;
 
 let items = [
-  { id: "tv", name: "TV", price: 120, img: "buy-sell/tv.png", owned: false, stock: 2, myStock:0 },
-  { id: "joystick", name: "Joystick", price: 80, img: "buy-sell/joystick.png", owned: false, stock: 2, myStock:0  },
-  { id: "headset", name: "Headset", price: 100, img: "buy-sell/headset.png", owned: false, stock: 2, myStock:0 },
-  { id: "books", name: "Books", price: 60, img: "buy-sell/books.png", owned: false, stock: 2, myStock:0 },
-  { id: "phone", name: "Phone", price: 200, img: "buy-sell/phone.png", owned: false, stock: 2, myStock:0 },
-  { id: "computer", name: "Computer", price: 300, img: "buy-sell/computer.png", owned: false, stock: 2, myStock:0 },
-  { id: "speaker", name: "Speaker", price: 90, img: "buy-sell/speaker.png", owned: false, stock: 2, myStock:0 },
-  { id: "kitchenAid", name: "KitchenAid", price: 250, img: "buy-sell/kitchenAid.png", owned: false, stock: 2, myStock:0 },
+  { id: 'dry-food', name: '乾糧', price: 120, img: 'buy-sell/books.png', owned: false, stock: 5, myStock: 0 },
+  { id: 'wet-food', name: '罐頭', price: 90, img: 'buy-sell/headset.png', owned: false, stock: 5, myStock: 0 },
+  { id: 'cat-litter', name: '貓砂', price: 150, img: 'buy-sell/computer.png', owned: false, stock: 4, myStock: 0 },
+  { id: 'leash', name: '牽繩', price: 80, img: 'buy-sell/joystick.png', owned: false, stock: 6, myStock: 0 },
+  { id: 'toy-ball', name: '玩具球', price: 60, img: 'buy-sell/speaker.png', owned: false, stock: 8, myStock: 0 },
+  { id: 'pet-bed', name: '寵物窩', price: 220, img: 'buy-sell/tv.png', owned: false, stock: 3, myStock: 0 },
+  { id: 'scratcher', name: '貓抓板', price: 110, img: 'buy-sell/phone.png', owned: false, stock: 5, myStock: 0 },
+  { id: 'carrier', name: '外出提籠', price: 260, img: 'buy-sell/kitchenAid.png', owned: false, stock: 2, myStock: 0 },
 ];
 
-// --------------------
-// START GAME
-// --------------------
-startBtn.addEventListener("click", () => {
-  document.body.classList.add("game-started");
-
-  startCard.classList.add("hidden");
-  marketShop.classList.remove("hidden");
-
+startBtn.addEventListener('click', () => {
+  document.body.classList.add('game-started');
+  startCard.classList.add('hidden');
+  marketShop.classList.remove('hidden');
   renderMarket();
 });
 
-document.querySelector(".go-shop-btn").addEventListener("click", () => {
-  marketShop.classList.add("hidden");
-  thaliaShop.classList.remove("hidden");
-
+document.querySelector('.go-shop-btn').addEventListener('click', () => {
+  marketShop.classList.add('hidden');
+  thaliaShop.classList.remove('hidden');
   renderThaliaShop();
-
 });
 
-document.querySelector(".go-market-btn").addEventListener("click", () => {
-  document.body.classList.add("game-started");
-
-  thaliaShop.classList.add("hidden");
-  marketShop.classList.remove("hidden");
-
+document.querySelector('.go-market-btn').addEventListener('click', () => {
+  thaliaShop.classList.add('hidden');
+  marketShop.classList.remove('hidden');
   renderMarket();
 });
 
-// --------------------
-// RENDER MARKET
-// --------------------
 function renderMarket() {
-  marketGrid.innerHTML = "";
+  marketGrid.innerHTML = '';
   moneyEl.textContent = money;
 
   items.forEach((item, index) => {
-    const div = document.createElement("div");
-    div.className = "item";
+    const div = document.createElement('div');
+    div.className = 'item';
 
-    const disabled = item.stock == 0 || money < item.price
+    const disabled = item.stock === 0 || money < item.price;
 
     div.innerHTML = `
-      <img src="${item.img}">
+      <img src="${item.img}" alt="${item.name}">
       <div>${item.name}</div>
       <div>💰 ${item.price}</div>
-      <div>stock: ${item.stock}</div>
-      <button ${disabled ? "disabled" : ""}>Buy</button>
+      <div>庫存：${item.stock}</div>
+      <button ${disabled ? 'disabled' : ''}>進貨</button>
     `;
 
-    div.querySelector("button").addEventListener("click", () => {
-      buyItem(index);
-    });
-
+    div.querySelector('button').addEventListener('click', () => buyItem(index));
     marketGrid.appendChild(div);
   });
 }
-// --------------------
-// RENDER THALIA'S SHOP
-// --------------------
-function renderThaliaShop() {
-  thaliaGrid.innerHTML = "";
 
-  const ownedItems = items.filter(item => item.owned);
+function renderThaliaShop() {
+  thaliaGrid.innerHTML = '';
+
+  const ownedItems = items.filter((item) => item.myStock > 0);
 
   if (ownedItems.length === 0) {
-    thaliaGrid.innerHTML = "<p>No items yet 🧺</p>";
+    thaliaGrid.innerHTML = '<p>目前店內還沒有商品 🧺</p>';
     return;
   }
 
-  ownedItems.forEach(item => {
-    const div = document.createElement("div");
-    div.className = "item";
+  ownedItems.forEach((item) => {
+    const div = document.createElement('div');
+    div.className = 'item';
 
     div.innerHTML = `
-      <img src="${item.img}">
+      <img src="${item.img}" alt="${item.name}">
       <div>${item.name}</div>
-      <div>stock: ${item.myStock}</div>
-      <button class="sell-btn">Sell</button>
-
+      <div>店內：${item.myStock}</div>
+      <button class="sell-btn">販售</button>
       <div class="sell-panel hidden">
-        <input type="number" min="1" placeholder="Set price">
-        <button class="confirm-sell">Confirm</button>
+        <input type="number" min="1" placeholder="售價">
+        <button class="confirm-sell">確認</button>
       </div>
     `;
 
-    // SELL BUTTON
-    div.querySelector(".sell-btn").addEventListener("click", () => {
-      div.querySelector(".sell-panel").classList.toggle("hidden");
+    div.querySelector('.sell-btn').addEventListener('click', () => {
+      div.querySelector('.sell-panel').classList.toggle('hidden');
     });
 
-    // CONFIRM SELL
-    div.querySelector(".confirm-sell").addEventListener("click", () => {
-      const input = div.querySelector("input");
+    div.querySelector('.confirm-sell').addEventListener('click', () => {
+      const input = div.querySelector('input');
       const price = Number(input.value);
-
       if (!price || price <= 0) return;
-
       sellItem(item.id, price);
     });
 
@@ -130,33 +101,25 @@ function renderThaliaShop() {
   });
 }
 
-
-
-// --------------------
-// BUY ITEM
-// --------------------
 function buyItem(index) {
   const item = items[index];
+  if (!item || item.stock === 0 || money < item.price) return;
 
-  if (item.stock == 0 || money < item.price) return;
   money -= item.price;
-  item.owned = true;
   item.stock -= 1;
   item.myStock += 1;
+  item.owned = item.myStock > 0;
+
   renderMarket();
 }
 
-
-// --------------------
-// SELL ITEM
-// ----------------
 function sellItem(itemId, price) {
-  const item = items.find(i => i.id === itemId);
-  if (!item || !item.owned) return;
+  const item = items.find((i) => i.id === itemId);
+  if (!item || item.myStock <= 0) return;
 
   money += price;
-  item.owned = false;
+  item.myStock -= 1;
+  item.owned = item.myStock > 0;
 
-  renderMarket();
+  renderThaliaShop();
 }
-
